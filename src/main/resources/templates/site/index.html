@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{site/layout/header :: head}"></th:block>
+  <title>E-Commerce Shopping Site</title>
+</head>
+<body>
+<div th:replace="~{site/layout/header :: header}"></div>
+
+<div id="maincontainer">
+  <!-- Slider Start-->
+  <section class="slider">
+    <div class="container">
+      <div class="flexslider" id="mainslider">
+        <ul class="slides">
+          <li>
+            <img th:src="@{/images/KM/9.jpg}" alt="" />
+          </li>
+          <li>
+            <img th:src="@{/images/KM/8.jpg}" alt="" />
+          </li>
+          <li>
+            <img th:src="@{/images/KM/7.jpg}" alt="" />
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- Slider End-->
+  
+  <!-- Featured Product-->
+  <div th:each="ca : ${categories}" th:if="${ca.counter > 0}">
+    <section id="featured" class="row mt40">
+      <div class="container">
+        <h1 class="heading1"><span class="maintext" th:text="${ca.name}">Category Name</span></h1>
+        <ul class="thumbnails">
+          <th:block th:each="pro : ${products}">
+            <li class="span3" th:if="${pro.categoryId == ca.id}">
+              <div class="thumbnail">
+                <span th:if="${pro.sale > 0}" class="sale tooltip-test" style="background-color: red; color: white; font-size: 20px; z-index: 1000; position: absolute; top: 0; left: 0; padding: 6px 10px;" th:text="${'-' + #numbers.formatInteger(pro.sale, 0) + '%'}">-10%</span>
+                <a th:href="@{'/san-pham/' + ${pro.urlRewriteName} + '.' + ${pro.id} + '.' + ${pro.categoryId} + '.html'}">
+                  <img th:alt="${pro.name}" th:src="@{'/upload/' + ${pro.photo}}">
+                </a>
+                <div class="pricetag">
+                  <span class="spiral" style="display:none"></span>
+                  <a th:href="@{'/cart/add/' + ${pro.id}}" class="productcart" style="display:none">ADD TO CART</a>
+                  <a class="prdocutname" th:href="@{'/san-pham/' + ${pro.urlRewriteName} + '.' + ${pro.id} + '.' + ${pro.categoryId} + '.html'}">
+                    <b th:text="${pro.name}">Product Name</b>
+                  </a>
+                  <div class="product-rating" style="margin: 4px 0 8px 0; font-size: 11px; display: flex; align-items: center; gap: 4px;">
+                    <span style="color: #ff9800; display: inline-flex; gap: 1px;">
+                      <span th:each="i : ${#numbers.sequence(1, 5)}" 
+                            th:class="${i <= pro.avgRating} ? 'star-active' : 'star-inactive'" 
+                            style="font-size: 12px;">★</span>
+                    </span>
+                    <span th:if="${pro.reviewCount > 0}" style="color: #888; font-weight: 500;" th:text="${'(' + pro.reviewCount + ')'}">(0)</span>
+                  </div>
+                  <div class="price">
+                    <th:block th:if="${pro.sale > 0}">
+                      <div class="pricenew"><span th:remove="tag" th:text="${#numbers.formatInteger(pro.salePrice, 0, 'COMMA')}"></span><p>đ</p></div>
+                      <div class="priceold" style="text-decoration: line-through"><span th:remove="tag" th:text="${#numbers.formatInteger(pro.price, 0, 'COMMA')}"></span><p>đ</p></div>
+                    </th:block>
+                    <th:block th:unless="${pro.sale > 0}">
+                      <div class="pricenew"><span th:remove="tag" th:text="${#numbers.formatInteger(pro.price, 0, 'COMMA')}"></span><p>đ</p></div>
+                    </th:block>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </th:block>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div th:replace="~{site/layout/footer :: footer}"></div>
+</body>
+</html>

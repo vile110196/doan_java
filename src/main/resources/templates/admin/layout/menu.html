@@ -1,0 +1,88 @@
+<div th:fragment="menu" class="page-sidebar pagescroll" xmlns:th="http://www.thymeleaf.org">
+    <!-- MAIN MENU - START -->
+    <div class="page-sidebar-wrapper" id="main-menu-wrapper">
+        <!-- USER INFO - START -->
+        <div class="profile-info row">
+            <div class="profile-image col-xs-4">
+                <a href="/admin">
+                    <img alt="" th:src="@{/img/avtar.jpg}" class="img-responsive img-circle avatar">
+                </a>
+            </div>
+            <div class="profile-details col-xs-8">
+                <h3>
+                    <a href="/admin" class="name">Username</a>
+                    <!-- Available statuses: online, idle, busy, away and offline -->
+                    <span class="profile-status online"></span>
+                </h3>
+            </div>
+        </div>
+        <!-- USER INFO - END -->
+        
+        <ul class='wraplist'>
+            <li class='menusection'>Main</li>
+            <li th:if="${currentUser != null && !currentUser.roles.contains('STOCKER')}" class="open">
+                <a href="/admin">
+                    <i class="fa fa-dashboard"></i>
+                    <span class="title">Dashboard</span>
+                </a>
+            </li>
+            <li class="">
+                <a href="javascript:;">
+                    <i class="fa fa-suitcase"></i>
+                    <span class="title">Category</span>
+                    <span class="arrow "></span>
+                </a>
+                <ul class="sub-menu">
+                    <li>
+                        <a class="" href="/admin/category/danh-sach.html">Danh Sách</a>
+                    </li>
+                    <li>
+                        <a class="" href="/admin/category/them.html">Thêm</a>
+                    </li>
+                </ul>
+            </li>
+            <li class="">
+                <a href="javascript:;">
+                    <i class="fa fa-suitcase"></i>
+                    <span class="title">Product</span>
+                    <span class="arrow "></span>
+                </a>
+                <ul class="sub-menu">
+                    <li>
+                        <a class="" href="/admin/product/danh-sach.html">Danh Sách</a>
+                    </li>
+                    <li>
+                        <a class="" href="/admin/product/them.html">Thêm</a>
+                    </li>
+                </ul>
+            </li>
+            <th:block th:if="${currentUser != null && !currentUser.roles.contains('STOCKER')}">
+                <li class="">
+                    <a href="javascript:;">
+                        <i class="fa fa-suitcase"></i>
+                        <span class="title">Order</span>
+                        <span class="arrow "></span>
+                    </a>
+                    <ul class="sub-menu">
+                        <li>
+                            <a class="" href="/admin/order/danh-sach.html">Danh Sách</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="">
+                    <a href="javascript:;">
+                        <i class="fa fa-suitcase"></i>
+                        <span class="title">User</span>
+                        <span class="arrow "></span>
+                    </a>
+                    <ul class="sub-menu">
+                        <li>
+                            <a class="" href="/admin/user/danh-sach.html">Danh Sách</a>
+                        </li>
+                    </ul>
+                </li>
+            </th:block>
+        </ul>
+    </div>
+    <!-- MAIN MENU - END -->
+</div>

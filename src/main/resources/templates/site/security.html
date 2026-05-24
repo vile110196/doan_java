@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{site/layout/header :: head}"></th:block>
+  <title>Chính sách bảo mật</title>
+</head>
+<body>
+<div th:replace="~{site/layout/header :: header}"></div>
+
+<style type="text/css">
+  #categorymenu {
+    display: none !important;
+  }
+  .security-banner {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 80px 0;
+    text-align: center;
+    position: relative;
+    border-radius: var(--border-radius);
+    margin-bottom: 30px;
+    box-shadow: var(--shadow-sm);
+  }
+  .security-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    border-radius: var(--border-radius);
+  }
+  .security-banner-content {
+    position: relative;
+    z-index: 2;
+  }
+  .security-banner h2 {
+    color: #fff !important;
+    font-size: 36px !important;
+    margin: 0 !important;
+    font-weight: 700 !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+  .security-content {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 40px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 40px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #4a5568;
+  }
+  .security-content hr {
+    margin: 25px 0;
+    border: 0;
+    border-top: 1px solid var(--border-color);
+  }
+  .security-content p {
+    margin-bottom: 18px;
+  }
+  .security-content strong {
+    color: var(--text-dark);
+    font-size: 18px;
+    display: block;
+    margin-bottom: 15px;
+  }
+</style>
+
+<div class="container" style="padding-top: 20px;">
+    <div id="wrapper" class="clearfix">
+        <div class="home-wrapper">
+            <div class="security-banner" th:style="'background-image: url(' + @{/images/banner4.png} + ');'"> 
+                <div class="security-banner-content">
+                    <h2>Chính sách bảo mật</h2>
+                </div> 
+            </div>
+            
+            <div class="security-content">
+                <p class="os" style="font-weight: 500; font-size: 16px; color: var(--text-dark); line-height: 1.6;">Oakya cam kết sẽ tuyệt đối giữ kín mọi thông tin của Người dùng Oakya khi sử dụng các phần mềm, ứng dụng của Oakya và sẽ không tiết lộ cho bên thứ ba trừ khi có sự chấp thuận của Người dùng Oakya hoặc yêu cầu từ các cơ quan nhà nước có thẩm quyền hoặc pháp luật cho phép.</p>
+                <hr>
+                <div>
+                    <strong>Chính sách bảo mật</strong>
+                    <p>Không khó để lý giải tại sao dù cửa hàng mới mở chưa lâu nhưng đã thu hút lượng lớn khách hàng ghé qua, không chỉ để mua hàng mà còn được tạo sự gần gũi thân thiết ngay từ lần đầu đến.</p>
+                    <p>Không chỉ thế, cửa hàng còn nổi bật với phong cách phục vụ vô cùng chuyên nghiệp, ứng dụng phần mềm quản lý cửa hàng của Oakya vào khâu order, thanh toán mang tới sự hài lòng cho khách hàng. </p>
+                    <p>Ở khía cạnh quản lý, Oakya cũng giúp chủ cửa hàng giảm bớt gánh nặng khi sẵn sàng cung cấp các báo cáo trực quan về doanh thu, chi phí, lợi nhuận của cửa hàng theo ngày, tuần, tháng... Hỗ trợ kiểm soát hàng tồn kho hiệu quả. </p>
+                </div>
+                <div style="height: 3px; width: 100px; background-color: var(--primary); margin-top: 40px; margin-bottom: 20px;"></div>
+                <p style="font-style: italic; color: var(--text-muted);">Bạn đã đọc....</p>
+            </div>
+        </div> 
+    </div>
+</div>
+
+<div th:replace="~{site/layout/footer :: footer}"></div>
+
+<script type="text/javascript">
+    function openMenu() {
+        $('body').css('overflow', 'hidden');
+        $('.overlay-menu').fadeIn(300);
+        $('.menu-mobile').addClass('show');
+    }
+    function closeMenu() {
+        $('body').css('overflow', '');
+        $('.overlay-menu').fadeOut(300);
+        $('.menu-mobile').removeClass('show');
+    }
+</script>
+</body>
+</html>

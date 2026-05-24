@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{site/layout/header :: head}"></th:block>
+  <title>Đặt hàng thanh toán</title>
+</head>
+<body>
+<div th:replace="~{site/layout/header :: header}"></div>
+
+<div id="maincontainer">
+  <section id="product">
+    <div class="container">
+      <!-- breadcrumb --> 
+      <ul class="breadcrumb">
+        <li>
+          <a href="/">Home</a>
+          <span class="divider">/</span>
+        </li>
+        <li class="active">Checkout</li>
+      </ul>  
+      <!-- Contact Us-->
+      <h1 class="heading1"><span class="maintext">Checkout</span><span class="subtext"> Complete your purchase details</span></h1>
+      <div class="row">
+        <div th:if="${response_message != null && !response_message.isEmpty()}" class="alert alert-success" th:text="${response_message}"></div>
+        <div th:if="${errors != null && !errors.isEmpty()}" class="alert alert-danger">
+          <th:block th:each="e : ${errors}">
+            <span th:text="${e.msg}"></span><br/>
+          </th:block>
+        </div>
+        
+        <div class="span6 offset3">
+          <div class="form-card">
+            <form class="form-horizontal" th:action="@{/dat-hang.html}" method="post" style="margin: 0;">
+              <fieldset>
+                <div class="control-group">
+                  <label for="name" class="control-label">Name <span class="required">*</span></label>
+                  <div class="controls">
+                    <input type="text" class="required" id="name" th:value="${user != null ? user.fullname : ''}" name="name" required style="width: 100%;">
+                  </div>
+                </div>
+                <div class="control-group">
+                  <label for="email" class="control-label">Email <span class="required">*</span></label>
+                  <div class="controls">
+                    <input type="email" class="required email" id="email" th:value="${user != null ? user.email : ''}" name="email" required style="width: 100%;">
+                  </div>
+                </div>
+                <div class="control-group">
+                  <label for="phone" class="control-label">Phone</label>
+                  <div class="controls">
+                    <input type="text" id="phone" th:value="${user != null ? user.phone : ''}" name="phone" style="width: 100%;">
+                  </div>
+                </div>
+                <div class="control-group">
+                  <label for="message" class="control-label">Message</label>
+                  <div class="controls">
+                    <textarea class="required" rows="6" cols="40" id="message" name="message" style="width: 100%; box-sizing: border-box;"></textarea>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label for="ship" class="control-label">Ship Address</label>
+                  <div class="controls">
+                    <input type="text" id="ship" th:value="${user != null ? user.address : ''}" name="ship" style="width: 100%;">
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label for="payment" class="control-label">Hình thức thanh toán</label>
+                  <div class="controls">
+                    <select id="payment" name="payment" style="width: 100%;">
+                      <option value="TM">Tiền Mặt</option>
+                      <option value="ATM">Banking-ATM</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div class="form-actions" style="display: flex; gap: 10px; justify-content: flex-start; align-items: center; padding: 20px 0 0 0; margin-top: 10px; border-top: 1px solid var(--border-color);">
+                  <input class="btn btn-orange" type="submit" value="Submit" id="submit_id" style="margin: 0;">
+                  <input class="btn" type="reset" value="Reset" style="margin: 0;">
+                  <a href="/gio-hang.html" class="btn" style="margin-left: auto;">Quay lại</a>  
+                </div>
+              </fieldset>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div th:replace="~{site/layout/footer :: footer}"></div>
+</body>
+</html>

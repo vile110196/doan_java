@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{site/layout/header :: head}"></th:block>
+  <title>Tìm kiếm sản phẩm</title>
+</head>
+<body>
+<div th:replace="~{site/layout/header :: header}"></div>
+
+<div id="maincontainer">
+  <section id="product">
+    <div class="container">
+      <!-- breadcrumb -->  
+      <ul class="breadcrumb">
+        <li>
+          <a href="/">Home</a>
+          <span class="divider">/</span>
+        </li>
+        <li class="active">Tìm kiếm</li>
+      </ul>
+      <div class="row">        
+        <!-- Search Products-->
+        <div class="span12" style="width: 100%; margin-left: 0;">          
+          <section id="category">
+            <div class="row">
+              <div class="span12" style="width: 100%; margin-left: 0;">
+                <section id="categorygrid">
+                  <h3 style="margin-bottom: 20px;" th:if="${keyword != null && !keyword.isEmpty()}" th:text="${'Kết quả tìm kiếm cho: \"' + keyword + '\"'}">Kết quả tìm kiếm</h3>
+                  <ul class="thumbnails grid">
+                    <li class="span3" th:each="pro : ${products}">
+                      <div class="thumbnail">
+                        <span th:if="${pro.sale > 0}" class="sale tooltip-test" style="background-color: red; color: white; font-size: 20px; z-index: 1000; position: absolute; top: 0; left: 0; padding: 6px 10px;" th:text="${'-' + #numbers.formatInteger(pro.sale, 0) + '%'}">-10%</span>
+                        <a th:href="@{'/san-pham/' + ${pro.urlRewriteName} + '.' + ${pro.id} + '.' + ${pro.categoryId} + '.html'}">
+                          <img th:alt="${pro.name}" th:src="@{'/upload/' + ${pro.photo}}">
+                        </a>
+                        <div class="pricetag">
+                          <span class="spiral" style="display:none"></span>
+                          <a th:href="@{'/cart/add/' + ${pro.id}}" class="productcart" style="display:none">ADD TO CART</a>
+                          <a class="prdocutname" th:href="@{'/san-pham/' + ${pro.urlRewriteName} + '.' + ${pro.id} + '.' + ${pro.categoryId} + '.html'}">
+                            <b th:text="${pro.name}">Product Name</b>
+                          </a>
+                          <div class="product-rating" style="margin: 4px 0 8px 0; font-size: 11px; display: flex; align-items: center; gap: 4px;">
+                            <span style="color: #ff9800; display: inline-flex; gap: 1px;">
+                              <span th:each="i : ${#numbers.sequence(1, 5)}" 
+                                    th:class="${i <= pro.avgRating} ? 'star-active' : 'star-inactive'" 
+                                    style="font-size: 12px;">★</span>
+                            </span>
+                            <span th:if="${pro.reviewCount > 0}" style="color: #888; font-weight: 500;" th:text="${'(' + pro.reviewCount + ')'}">(0)</span>
+                          </div>
+                          <div class="price">
+                            <th:block th:if="${pro.sale > 0}">
+                              <div class="pricenew"><span th:remove="tag" th:text="${#numbers.formatInteger(pro.salePrice, 0, 'COMMA')}"></span><p>đ</p></div>
+                              <div class="priceold" style="text-decoration: line-through"><span th:remove="tag" th:text="${#numbers.formatInteger(pro.price, 0, 'COMMA')}"></span><p>đ</p></div>
+                            </th:block>
+                            <th:block th:unless="${pro.sale > 0}">
+                              <div class="pricenew"><span th:remove="tag" th:text="${#numbers.formatInteger(pro.price, 0, 'COMMA')}"></span><p>đ</p></div>
+                            </th:block>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                  <div class="pagination pull-right">
+                    <ul></ul>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div th:replace="~{site/layout/footer :: footer}"></div>
+</body>
+</html>

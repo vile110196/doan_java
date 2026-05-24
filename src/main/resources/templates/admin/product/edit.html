@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{admin/layout/header :: head}"></th:block>
+    <title>Sửa Sản Phẩm - Admin</title>
+</head>
+<body class=" ">
+<div th:replace="~{admin/layout/header :: topbar}"></div>
+
+<div class="page-container row-fluid container-fluid">
+    <!-- SIDEBAR - START -->
+    <div th:replace="~{admin/layout/menu :: menu}"></div>
+    <!--  SIDEBAR - END -->
+    
+    <!-- START CONTENT -->
+    <section id="main-content" class=" ">
+        <section class="wrapper main-wrapper row" style=''>
+            <div class='col-xs-12'>
+                <div class="page-title">
+                    <div class="pull-left">
+                        <h1 class="title">Sửa Sản Phẩm</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-xs-12">
+                <section class="box ">
+                    <header class="panel_header">
+                        <h2 class="title pull-left">Thông Tin</h2>
+                        <div class="actions panel_actions pull-right">
+                            <a class="box_toggle fa fa-chevron-down"></a>
+                            <a class="box_setting fa fa-cog" data-toggle="modal" href="#section-settings"></a>
+                            <a class="box_close fa fa-times"></a>
+                        </div>
+                    </header>
+                    <div class="content-body">
+                        <div class="row">
+                            <div th:if="${response_message != null && !response_message.isEmpty()}" class="alert alert-success" th:text="${response_message}"></div>
+                            <div th:if="${errors != null && !errors.isEmpty()}" class="alert alert-danger">
+                                <th:block th:each="e : ${errors}">
+                                    <span th:text="${e.msg}"></span><br/>
+                                </th:block>
+                            </div>
+                            <form th:action="@{'/admin/product/sua/' + ${product.id} + '.html'}" method="post" enctype="multipart/form-data">
+                                <div class="col-xs-12 col-sm-9 col-md-8 padding-bottom-30">
+                                    <div class="form-group">
+                                        <label class="form-label" for="name">Name</label>
+                                        <span class="desc"></span>
+                                        <div class="controls">
+                                            <input type="text" id="name" th:value="${product.name}" class="form-control" name="name" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-9 col-md-8 padding-bottom-30">
+                                    <div class="form-group">
+                                        <label class="form-label" for="hinh">Hình</label>
+                                        <span class="desc"></span><br />
+                                        <img th:src="@{'/upload/' + ${product.photo}}" width="200px" alt="Product Image"><br /><br />
+                                        <div class="controls">
+                                            <input type="file" id="hinh" class="form-control" name="hinh">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-9 col-md-8 padding-bottom-30">
+                                    <div class="form-group">
+                                        <label class="form-label" for="price">Giá</label>
+                                        <span class="desc"></span>
+                                        <div class="controls">
+                                            <input type="number" id="price" th:value="${product.price}" min="0" class="form-control" name="price" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-9 col-md-8 padding-bottom-30">
+                                    <div class="form-group">
+                                        <label class="form-label" for="sale">Khuyến mãi (%)</label>
+                                        <span class="desc"></span>
+                                        <div class="controls">
+                                            <input type="number" id="sale" th:value="${product.sale}" min="0" max="100" class="form-control" name="sale" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-9 col-md-8 padding-bottom-30">
+                                    <div class="form-group">
+                                        <label class="form-label" for="categoryId">Danh mục</label>
+                                        <span class="desc"></span>
+                                        <div class="controls">
+                                            <select class="form-control" id="categoryId" name="categoryId">
+                                                <option th:each="item : ${category}" 
+                                                        th:value="${item.id}" 
+                                                        th:text="${item.name}" 
+                                                        th:selected="${item.id == product.categoryId}"></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-12 col-sm-9 col-md-8 padding-bottom-30">
+                                    <div class="form-group">
+                                        <label class="form-label" for="description">Chi Tiết Sản Phẩm</label>
+                                        <span class="desc"></span>
+                                        <div class="controls">
+                                            <textarea name="description" id="description" class="form-control autogrow" cols="5" rows="5" th:text="${product.description}" required></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-12 col-sm-9 col-md-8 padding-bottom-30">
+                                    <div class="text-left">
+                                        <button type="submit" class="btn btn-primary">Save</button>
+                                        <a href="/admin/product/danh-sach.html" class="btn">Cancel</a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </section>
+    <!-- END CONTENT -->
+</div>
+
+<div th:replace="~{admin/layout/footer :: footer}"></div>
+</body>
+</html>

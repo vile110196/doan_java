@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{admin/layout/header :: head}"></th:block>
+    <title>Chi Tiết Người Dùng - Admin</title>
+</head>
+<body class=" ">
+<div th:replace="~{admin/layout/header :: topbar}"></div>
+
+<div class="page-container row-fluid container-fluid">
+    <!-- SIDEBAR - START -->
+    <div th:replace="~{admin/layout/menu :: menu}"></div>
+    <!--  SIDEBAR - END -->
+    
+    <!-- START CONTENT -->
+    <section id="main-content" class=" ">
+        <section class="wrapper main-wrapper row" style=''>
+            <div class='col-xs-12'>
+                <div class="page-title">
+                    <div class="pull-left">
+                        <h1 class="title">Chi Tiết Người Dùng</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="col-lg-12">
+                <section class="box ">
+                    <div class="content-body">
+                        <div class="row">
+                            <div th:if="${response_message != null && !response_message.isEmpty()}" class="alert alert-success" th:text="${response_message}"></div>
+                            <div th:if="${errors != null && !errors.isEmpty()}" class="alert alert-danger">
+                                <th:block th:each="e : ${errors}">
+                                    <span th:text="${e.msg}"></span><br/>
+                                </th:block>
+                            </div>
+                            <form th:action="@{'/admin/user/sua/' + ${user.id} + '.html'}" method="post" enctype="multipart/form-data">
+                                <div class="col-xs-12 col-sm-9 col-md-8 padding-bottom-30">
+                                    <div class="form-group">
+                                        <label class="form-label" for="fullname">FullName</label>
+                                        <span class="desc"></span>
+                                        <div class="controls">
+                                            <input type="text" id="fullname" th:value="${user.fullname}" class="form-control" name="fullname" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-9 col-md-8 padding-bottom-30">
+                                    <div class="form-group">
+                                        <label class="form-label" for="email">Email</label>
+                                        <span class="desc"></span>
+                                        <div class="controls">
+                                            <input type="text" id="email" th:value="${user.email}" class="form-control" name="email" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-9 col-md-8 padding-bottom-30">
+                                    <div class="form-group">
+                                        <label class="form-label" for="password">Password</label>
+                                        <span class="desc"></span>
+                                        <div class="controls">
+                                            <input type="password" id="password" th:value="${user.password}" class="form-control" name="password">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-9 col-md-8 padding-bottom-30">
+                                    <div class="form-group">
+                                        <label class="form-label" for="hinh">Hình</label>
+                                        <span class="desc"></span><br />
+                                        <img th:src="@{'/upload/' + ${user.photo}}" width="200px" alt="Avatar image"><br/><br/>
+                                        <div class="controls">
+                                            <input type="file" id="hinh" class="form-control" name="hinh">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-9 col-md-8 padding-bottom-30">
+                                    <div class="form-group">
+                                        <label class="form-label">Role</label>
+                                        <span class="desc"></span><br />
+                                        <div class="controls">
+                                            <div th:each="r : ${roles}">
+                                                <label th:for="${r}" onclick="onClickRole()">
+                                                    <input type="checkbox" class="ckbRole"
+                                                           th:id="${r}" th:name="${r}" th:value="${r}"
+                                                           th:checked="${user.roles != null && user.roles.contains(r)}" />
+                                                    <span th:text="${r}"></span>
+                                                </label>
+                                            </div>
+                                            <input type="hidden" id="role" class="form-control txtRole" name="role">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xs-12 col-sm-9 col-md-8 padding-bottom-30">
+                                    <div class="text-left">
+                                        <button type="submit" class="btn btn-primary">Save</button>
+                                        <a href="/admin/user/danh-sach.html" class="btn">Cancel</a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </section>
+    <!-- END CONTENT -->
+</div>
+
+<div th:replace="~{admin/layout/footer :: footer}"></div>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        // Initialize the role string
+        onClickRole();
+    });
+
+    function onClickRole() {
+        var i = 0;
+        var str = '';
+
+        $('.ckbRole').each(function(index, e) {
+            var control = $(e);
+            if (control.is(':checked')) {
+                str += '|' + control.val();
+                i += 1;
+            }
+        });
+
+        if (i > 0) {
+            $('.txtRole').val(str.substring(1));
+        }
+        else {
+            $('.txtRole').val('');
+        }
+    }
+</script>
+</body>
+</html>

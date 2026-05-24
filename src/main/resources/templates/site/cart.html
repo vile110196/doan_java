@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{site/layout/header :: head}"></th:block>
+  <title>Giỏ hàng của bạn</title>
+</head>
+<body>
+<div th:replace="~{site/layout/header :: header}"></div>
+
+<div id="maincontainer">
+  <section id="product">
+    <div class="container">
+      <!-- breadcrumb --> 
+      <ul class="breadcrumb">
+        <li>
+          <a href="/">Home</a>
+          <span class="divider">/</span>
+        </li>
+        <li class="active">Shopping Cart</li>
+      </ul>       
+      <h1 class="heading1"><span class="maintext"> Shopping Cart</span></h1>
+      <!-- Cart-->
+      <div class="cart-info table-responsive">
+        <table class="table table-striped table-bordered">
+          <tr>
+            <th class="image">Image</th>
+            <th class="name">Product Name</th>
+            <th class="quantity">Số Lượng</th>
+            <th class="total">Thao tác</th>
+            <th class="price">Giá</th>
+            <th class="total">Tiền</th>
+          </tr>
+          <tr th:each="cartItem : ${data}">
+            <td class="image">
+              <a th:href="@{'/san-pham/' + ${cartItem.item.urlRewriteName} + '.' + ${cartItem.item.id} + '.' + ${cartItem.item.categoryId} + '.html'}">
+                <img title="product" alt="product" th:src="@{'/upload/' + ${cartItem.item.photo}}" height="50" width="50">
+              </a>
+            </td>
+            <td class="name">
+              <a th:href="@{'/san-pham/' + ${cartItem.item.urlRewriteName} + '.' + ${cartItem.item.id} + '.' + ${cartItem.item.categoryId} + '.html'}" th:text="${cartItem.item.name}">
+                Product Name
+              </a>
+            </td>
+            <td class="quantity">
+              <input th:id="${cartItem.item.id}" type="text" size="1" th:value="${cartItem.quantity}" th:class="${'txtQuantity-' + cartItem.item.id}">
+            </td>
+            <td class="total">
+              <span>
+                <img class="tooltip-test" th:id="${cartItem.item.id}" data-original-title="Update" th:src="@{/img/update.png}" alt=""
+                  th:onclick="'onClickUpdate(' + ${cartItem.item.id} + ')'" style="cursor: pointer;">
+              </span>
+              <span>
+                <img class="tooltip-test" th:id="${cartItem.item.id}" data-original-title="Remove" th:src="@{/img/remove.png}" alt=""
+                  th:onclick="'onClickDelete(' + ${cartItem.item.id} + ')'" style="cursor: pointer;">
+              </span>
+            </td>
+            <td class="price">
+              <span th:if="${cartItem.item.sale > 0}" th:text="${#numbers.formatInteger(cartItem.item.salePrice, 0, 'COMMA') + ' đ'}">10,000 đ</span>
+              <span th:unless="${cartItem.item.sale > 0}" th:text="${#numbers.formatInteger(cartItem.item.price, 0, 'COMMA') + ' đ'}">10,000 đ</span>
+            </td>
+            <td class="total" th:text="${#numbers.formatInteger(cartItem.price, 0, 'COMMA') + ' đ'}">10,000 đ</td>
+          </tr>
+        </table>
+      </div>
+      <div style="display: flex; justify-content: flex-end; width: 100%; margin-top: 20px; box-sizing: border-box;">
+        <div class="span4" style="margin-left: 0; float: none; width: 100%; max-width: 320px;">
+          <table class="table table-striped table-bordered" style="margin-bottom: 10px;">
+            <tr>
+              <td><span class="extra bold totalamout">Total :</span></td>
+              <td><span class="bold totalamout" th:text="${#numbers.formatInteger(total, 0, 'COMMA') + ' đ'}">0 đ</span></td>
+            </tr>
+          </table>
+          <div style="display: flex; gap: 10px; justify-content: flex-end;">
+            <a href="/" class="btn" style="margin: 0; display: inline-flex; align-items: center; justify-content: center; min-width: 80px;">Back</a>
+            <a href="/dat-hang.html" class="btn btn-orange" style="margin: 0; display: inline-flex; align-items: center; justify-content: center; min-width: 120px;">Đặt Hàng</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section id="related" class="row" style="display: none;" th:if="${products != null && !products.isEmpty()}">
+    <div class="container">
+      <h1 class="heading1"><span class="maintext">Sản Phẩm Khác</span><span class="subtext"> See Our Most featured Products</span></h1>
+      <ul class="thumbnails">
+        <li class="span3" th:each="pro : ${products}">
+          <a class="prdocutname" href="product.html" th:text="${pro.name}">Product Name</a>
+          <div class="thumbnail">
+            <span class="sale tooltip-test">Sale</span>
+            <a th:href="@{'/san-pham/' + ${pro.urlRewriteName} + '.' + ${pro.id} + '.' + ${pro.categoryId} + '.html'}">
+              <img alt="" th:src="@{'/upload/' + ${pro.photo}}">
+            </a>
+            <div class="pricetag">
+              <span class="spiral"></span><a th:href="@{'/cart/add/' + ${pro.id}}" class="productcart">ADD TO CART</a>
+              <div class="price">
+                <div class="pricenew" th:text="${#numbers.formatInteger(pro.price, 0, 'COMMA')}"></div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script type="text/javascript" th:inline="javascript">
+  function onClickDelete(id) {
+    $.ajax({
+      type: 'POST',
+      url: '/cart/delete',
+      contentType: 'application/json',
+      data: JSON.stringify({ id: id }),
+      success: function(response){
+        if (!response || response.isSucceed === false) {
+          alert('Cập nhật thất bại');
+        } else {
+          alert('Cập nhật thành công');
+          location.reload();
+        }
+      }
+    });
+  }
+  
+  function onClickUpdate(id) {
+    var quantity = parseInt($(`.txtQuantity-${id}`).val());
+    if (isNaN(quantity) || quantity <= 0) {
+      alert("Số lượng không hợp lệ!");
+      return;
+    }
+    $.ajax({
+      type: 'POST',
+      url: '/cart/update',
+      contentType: 'application/json',
+      data: JSON.stringify({ id: id, quantity: quantity }),
+      success: function(response){
+        if (!response || response.isSucceed === false) {
+          alert('Cập nhật thất bại');
+        } else {
+          alert('Cập nhật thành công');
+          location.reload();
+        }
+      }
+    });
+  }
+</script>
+
+<div th:replace="~{site/layout/footer :: footer}"></div>
+</body>
+</html>
